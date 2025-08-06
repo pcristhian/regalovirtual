@@ -1,0 +1,74 @@
+.particleContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    left: var(--particle-left);
+    top: var(--particle-start);
+    animation: float-up var(--animation-duration) linear var(--animation-delay) infinite;
+}
+
+/* Estilo para círculos (confeti tradicional) */
+.circle {
+    width: var(--particle-size);
+    height: var(--particle-size);
+    background-color: var(--particle-color);
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+/* Estilo para corazones */
+.heart {
+    width: var(--particle-size);
+    height: var(--particle-size);
+}
+
+.heartShape {
+    width: 100%;
+    height: 100%;
+    background-color: var(--particle-color);
+    position: relative;
+    transform: rotate(-45deg);
+    border-radius: 5% 5% 0 0;
+}
+
+.heartShape::before,
+.heartShape::after {
+    content: '';
+    width: 100%;
+    height: 100%;
+    background-color: inherit;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heartShape::before {
+    top: -50%;
+    left: 0;
+}
+
+.heartShape::after {
+    top: 0;
+    left: 50%;
+}
+
+
+@keyframes float-up {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(calc(-100vh - var(--particle-start))) rotate(30deg);
+        opacity: 0;
+    }
+}

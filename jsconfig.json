@@ -1,7 +1,11 @@
+// jsconfig.json (para JavaScript)
 {
   "compilerOptions": {
+    "baseUrl": ".", // Ruta base
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ] // Alias para todo lo dentro de src/
     }
   }
 }
