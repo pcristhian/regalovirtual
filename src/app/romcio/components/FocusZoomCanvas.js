@@ -23,7 +23,7 @@ export default function FocusZoomCanvas({ children, focusOn }) {
             // Animación suave al enfoque inicial
             setTimeout(() => {
                 setTransform({
-                    scale: 1, // Zoom moderado
+                    scale: 0.99, // Zoom moderado
                     x: targetX,
                     y: targetY
                 });
@@ -93,10 +93,10 @@ export default function FocusZoomCanvas({ children, focusOn }) {
         <div className="relative w-full h-screen overflow-hidden bg-gray-100 touch-none">
             <div
                 ref={canvasRef}
-                className="w-[1000%] h-[1000%] origin-top-left transition-transform duration-500 ease-out"
+                className="w-[2000%] h-[1000%] origin-top-left transition-transform duration-500 ease-out"
                 style={{
                     transform: `translate(${transform.x}px, ${transform.y}px) scale(${transform.scale})`,
-                    backgroundSize: '60px 60px',
+                    backgroundSize: '30px 30px',
                     backgroundImage: `
             linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px)

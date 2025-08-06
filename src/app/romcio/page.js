@@ -26,8 +26,8 @@ const generateContentCards = () => {
     const cols = 9;  // Aumenta si necesitas más columnas
     const spacingX = 450;  // Aumenta el espacio horizontal (antes 400)
     const spacingY = 400;  // Aumenta el espacio vertical (antes 350)
-    const offsetX = 800;   // Margen inicial X (antes 600)
-    const offsetY = 800;   // Margen inicial Y (antes 600)
+    const offsetX = 2000;   // Margen inicial X (antes 600)
+    const offsetY = 2000;   // Margen inicial Y (antes 600)
 
     const cardTypes = [
         {
@@ -163,7 +163,7 @@ export default function ContentZoomPage() {
     const [selectedCard, setSelectedCard] = useState(null);
 
     // Elegimos enfocar el card principal al inicio (puedes cambiar el ID)
-    const initialFocusCard = cards.find(card => card.title === "") || cards[2];
+    const initialFocusCard = cards.find(card => card.content === "Hoy es un gran dia! \n Hoy hace no tantos años nacio una niña muy linda!\n") || cards[2];
 
     const handleSelectCard = (cardId) => {
         const card = cards.find(c => c.id === cardId);
@@ -174,7 +174,7 @@ export default function ContentZoomPage() {
         const viewportHeight = window.innerHeight;
 
         setTransform(prev => ({
-            scale: 1.8, // Más zoom para el detalle
+            scale: 1, //1.8 bien,, Más zoom para el detalle
             x: -card.x + viewportWidth / 2 - 110,
             y: -card.y + viewportHeight / 2 - 140
         }));
